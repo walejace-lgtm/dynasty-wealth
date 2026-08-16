@@ -5,6 +5,135 @@
     <title>Log In | Dynasty Wealth Protection & Growth</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .auth-container {
+            min-height: calc(100vh - 100px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+            background: #f8f9fa;
+        }
+        .auth-box {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 440px;
+        }
+        .auth-box h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .auth-box .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 32px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            transition: border-color 0.2s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #4a8b2c;
+            box-shadow: 0 0 0 3px rgba(74, 139, 44, 0.1);
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            margin-top: 8px;
+        }
+        .auth-divider {
+            text-align: center;
+            margin: 24px 0;
+            position: relative;
+        }
+        .auth-divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: #e0e0e0;
+        }
+        .auth-divider span {
+            background: #fff;
+            padding: 0 16px;
+            position: relative;
+            color: #666;
+            font-size: 14px;
+        }
+        .auth-links {
+            text-align: center;
+            margin-top: 24px;
+        }
+        .auth-links a {
+            font-size: 14px;
+        }
+        .error-message {
+            background: #fee;
+            border: 1px solid #fcc;
+            color: #c00;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            display: none;
+            font-size: 14px;
+        }
+        .success-message {
+            background: #efe;
+            border: 1px solid #cfc;
+            color: #060;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            display: none;
+            font-size: 14px;
+        }
+        .tab-buttons {
+            display: flex;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            color: #4a8b2c;
+            border-bottom-color: #4a8b2c;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+    </style>
 </head>
 <body>
     <header class="header">
@@ -18,20 +147,29 @@
         </div>
     </header>
     
-    <main class="login-container">
-        <div class="login-box">
-            <h1>Log in</h1>
-            <p class="subtitle">Access your accounts at Dynasty Wealth</p>
+    <main class="auth-container">
+        <div class="auth-box">
+            <div class="tab-buttons">
+                <div class="tab-btn active" onclick="showTab('login')">Log In</div>
+                <div class="tab-btn" onclick="showTab('register')">Sign Up</div>
+            </div>
             
-            <form>
+            <div id="error-message" class="error-message"></div>
+            <div id="success-message" class="success-message"></div>
+            
+            <!-- Login Form -->
+            <form id="login-form">
+                <h1>Welcome back</h1>
+                <p class="subtitle">Log in to your Dynasty Wealth account</p>
+                
                 <div class="form-group">
-                    <label class="form-label" for="username">Username</label>
-                    <input type="text" id="username" class="form-input" placeholder="Enter your username">
+                    <label class="form-label" for="login-email">Email</label>
+                    <input type="email" id="login-email" class="form-input" placeholder="Enter your email" required>
                 </div>
                 
                 <div class="form-group">
-                    <label class="form-label" for="password">Password</label>
-                    <input type="password" id="password" class="form-input" placeholder="Enter your password">
+                    <label class="form-label" for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-input" placeholder="Enter your password" required>
                 </div>
                 
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
@@ -39,38 +177,167 @@
                         <input type="checkbox" style="margin-right: 8px;">
                         Remember me
                     </label>
-                    <a href="#" style="font-size: 14px;">Forgot username or password?</a>
+                    <a href="#" style="font-size: 14px;">Forgot password?</a>
                 </div>
                 
-                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">Log in</button>
+                <button type="submit" class="btn btn-primary btn-submit">Log in</button>
             </form>
             
-            <div class="login-divider">
-                <span>or</span>
-            </div>
-            
-            <div style="text-align: center;">
-                <p style="font-size: 14px; color: #666; margin-bottom: 16px;">Don't have an account?</p>
-                <a href="#" class="btn btn-secondary" style="width: 100%; display: block;">Open an account</a>
-            </div>
-            
-            <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #e0e0e0;">
-                <p style="font-size: 12px; color: #999; text-align: center; margin-bottom: 16px;">Other ways to log in</p>
-                <div style="display: flex; gap: 12px; justify-content: center;">
-                    <a href="#" style="font-size: 13px; color: #4a8b2c;">NetBenefits</a>
-                    <a href="#" style="font-size: 13px; color: #4a8b2c;">Fidelity Adaptive</a>
+            <!-- Register Form -->
+            <form id="register-form" style="display: none;">
+                <h1>Create account</h1>
+                <p class="subtitle">Start your investment journey today</p>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="register-firstname">First Name</label>
+                        <input type="text" id="register-firstname" class="form-input" placeholder="John">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="register-lastname">Last Name</label>
+                        <input type="text" id="register-lastname" class="form-input" placeholder="Doe">
+                    </div>
                 </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="register-email">Email</label>
+                    <input type="email" id="register-email" class="form-input" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="register-password">Password</label>
+                    <input type="password" id="register-password" class="form-input" placeholder="Create a password (min 6 characters)" required minlength="6">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="register-confirm">Confirm Password</label>
+                    <input type="password" id="register-confirm" class="form-input" placeholder="Confirm your password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-submit">Create account</button>
+            </form>
+            
+            <div class="auth-links">
+                <a href="index.html">← Back to home</a>
             </div>
         </div>
     </main>
     
-    <footer style="background: #141414; color: #999; padding: 24px; text-align: center; font-size: 12px;">
-        <p>Copyright 2024 Dynasty Wealth Protection & Growth. All Rights Reserved.</p>
-        <p style="margin-top: 8px;">
-            <a href="#" style="color: #666;">Terms of Use</a> | 
-            <a href="#" style="color: #666;">Privacy</a> | 
-            <a href="#" style="color: #666;">Security</a>
-        </p>
-    </footer>
+    <script>
+        // Tab switching
+        function showTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (tab === 'login') {
+                document.getElementById('login-form').style.display = 'block';
+                document.getElementById('register-form').style.display = 'none';
+            } else {
+                document.getElementById('login-form').style.display = 'none';
+                document.getElementById('register-form').style.display = 'block';
+            }
+            
+            hideMessages();
+        }
+        
+        function showError(msg) {
+            const el = document.getElementById('error-message');
+            el.textContent = msg;
+            el.style.display = 'block';
+            document.getElementById('success-message').style.display = 'none';
+        }
+        
+        function showSuccess(msg) {
+            const el = document.getElementById('success-message');
+            el.textContent = msg;
+            el.style.display = 'block';
+            document.getElementById('error-message').style.display = 'none';
+        }
+        
+        function hideMessages() {
+            document.getElementById('error-message').style.display = 'none';
+            document.getElementById('success-message').style.display = 'none';
+        }
+        
+        // Login form submission
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideMessages();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showSuccess('Login successful! Redirecting...');
+                    setTimeout(() => {
+                        window.location.href = '/dashboard.html';
+                    }, 1000);
+                } else {
+                    showError(data.error || 'Login failed');
+                }
+            } catch (error) {
+                showError('Network error. Please try again.');
+            }
+        });
+        
+        // Register form submission
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideMessages();
+            
+            const firstName = document.getElementById('register-firstname').value;
+            const lastName = document.getElementById('register-lastname').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirm = document.getElementById('register-confirm').value;
+            
+            if (password !== confirm) {
+                showError('Passwords do not match');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showError('Password must be at least 6 characters');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password, firstName, lastName })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showSuccess('Account created! Redirecting to dashboard...');
+                    setTimeout(() => {
+                        window.location.href = '/dashboard.html';
+                    }, 1000);
+                } else {
+                    showError(data.error || 'Registration failed');
+                }
+            } catch (error) {
+                showError('Network error. Please try again.');
+            }
+        });
+        
+        // Check if already logged in
+        fetch('/api/auth-status').then(r => r.json()).then(data => {
+            if (data.isAuthenticated) {
+                window.location.href = '/dashboard.html';
+            }
+        });
+    </script>
 </body>
 </html>
