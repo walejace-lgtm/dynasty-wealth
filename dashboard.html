@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Dashboard | Dynasty Wealth Protection & Growth</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+        .welcome-banner {
+            background: linear-gradient(135deg, #1a4d1f 0%, #2d7a33 100%);
+            color: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+        }
+        .welcome-banner h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .welcome-banner p {
+            opacity: 0.9;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 24px;
+        }
+        .stat-card h3 {
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #4a8b2c;
+        }
+        .account-section {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 32px;
+        }
+        .account-section h2 {
+            font-size: 20px;
+            margin-bottom: 24px;
+        }
+        .account-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .account-table th,
+        .account-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .account-table th {
+            font-weight: 600;
+            color: #666;
+            font-size: 14px;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .status-active {
+            background: #e8f5e9;
+            color: #4a8b2c;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            <a href="index.html" class="logo">
+                <span style="font-size: 22px; font-weight: 700; color: #4a8b2c; letter-spacing: -0.5px;">DYNASTY <span style="font-weight: 300;">WEALTH</span></span>
+            </a>
+            <div class="nav-utility">
+                <span id="user-email" style="color: #666; font-size: 14px;"></span>
+                <a href="#" class="btn btn-secondary" onclick="logout()">Log out</a>
+            </div>
+        </div>
+        <nav class="nav-primary">
+            <a href="#">Portfolio</a>
+            <a href="#">Accounts</a>
+            <a href="#">Trading</a>
+            <a href="#">Planning</a>
+            <a href="#">Research</a>
+        </nav>
+    </header>
+    
+    <main class="dashboard-container">
+        <div class="welcome-banner">
+            <h1>Welcome back, <span id="user-name">Investor</span>!</h1>
+            <p>Here's an overview of your accounts and portfolio.</p>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <h3>Total Portfolio Value</h3>
+                <div class="value">$0.00</div>
+            </div>
+            <div class="stat-card">
+                <h3>Today's Change</h3>
+                <div class="value" style="color: #4a8b2c;">+$0.00</div>
+            </div>
+            <div class="stat-card">
+                <h3>Cash Balance</h3>
+                <div class="value">$0.00</div>
+            </div>
+        </div>
+        
+        <div class="account-section">
+            <h2>Your Accounts</h2>
+            <table class="account-table">
+                <thead>
+                    <tr>
+                        <th>Account Type</th>
+                        <th>Account Number</th>
+                        <th>Balance</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Brokerage</td>
+                        <td>****1234</td>
+                        <td>$0.00</td>
+                        <td><span class="status-badge status-active">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td>Traditional IRA</td>
+                        <td>****5678</td>
+                        <td>$0.00</td>
+                        <td><span class="status-badge status-active">Active</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+    
+    <script>
+        // Check auth status and load user info
+        async function loadUserInfo() {
+            try {
+                const response = await fetch('/api/user');
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('user-email').textContent = data.user.email;
+                    document.getElementById('user-name').textContent = data.user.firstName || 'Investor';
+                } else {
+                    window.location.href = '/login.html';
+                }
+            } catch (error) {
+                window.location.href = '/login.html';
+            }
+        }
+        
+        async function logout() {
+            try {
+                await fetch('/api/logout', { method: 'POST' });
+                window.location.href = '/login.html';
+            } catch (error) {
+                window.location.href = '/login.html';
+            }
+        }
+        
+        loadUserInfo();
+    </script>
+</body>
+</html>
